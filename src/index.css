@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Museum dark theme - earthy, bronze, elegant */
+    --background: 20 10% 8%;
+    --foreground: 40 20% 92%;
+
+    --card: 20 12% 12%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 20 12% 10%;
+    --popover-foreground: 40 20% 92%;
+
+    /* Bronze/Gold primary */
+    --primary: 35 60% 50%;
+    --primary-foreground: 20 10% 8%;
+
+    /* Clay/Terracotta secondary */
+    --secondary: 25 30% 20%;
+    --secondary-foreground: 40 20% 92%;
+
+    /* Muted charcoal */
+    --muted: 20 10% 18%;
+    --muted-foreground: 40 10% 55%;
+
+    /* Bronze accent */
+    --accent: 30 50% 40%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 20% 92%;
+
+    --border: 30 15% 20%;
+    --input: 30 15% 20%;
+    --ring: 35 60% 50%;
+
+    --radius: 0.25rem;
+
+    /* Custom tokens */
+    --bronze: 35 60% 50%;
+    --bronze-light: 38 55% 65%;
+    --bronze-dark: 30 50% 35%;
+    --clay: 25 35% 30%;
+    --charcoal: 20 10% 12%;
+    --charcoal-deep: 20 10% 6%;
+    --cream: 40 30% 90%;
+    --cream-muted: 40 15% 70%;
+
+    /* Gradients */
+    --gradient-bronze: linear-gradient(135deg, hsl(35 60% 50%), hsl(30 50% 35%));
+    --gradient-dark: linear-gradient(180deg, hsl(20 10% 8%), hsl(20 10% 4%));
+    --gradient-radial: radial-gradient(ellipse at center, hsl(20 12% 15%), hsl(20 10% 6%));
+
+    /* Shadows */
+    --shadow-bronze: 0 4px 30px -5px hsl(35 60% 50% / 0.3);
+    --shadow-soft: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 60px hsl(35 60% 50% / 0.15);
+
+    /* Transitions */
+    --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-butter: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+
+    --sidebar-background: 20 10% 10%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 35 60% 50%;
+    --sidebar-primary-foreground: 20 10% 8%;
+    --sidebar-accent: 25 30% 20%;
+    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-border: 30 15% 20%;
+    --sidebar-ring: 35 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  ::selection {
+    background: hsl(var(--bronze) / 0.3);
+    color: hsl(var(--cream));
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Artistic text styles */
+  .text-artistic {
+    @apply font-display tracking-tight;
+    text-shadow: 0 2px 20px hsl(var(--bronze) / 0.1);
+  }
+
+  .text-gradient-bronze {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--bronze-light)), hsl(var(--bronze)), hsl(var(--bronze-dark)));
+  }
+
+  /* Artistic underline */
+  .underline-artistic {
+    @apply relative inline-block;
+  }
+
+  .underline-artistic::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary to-transparent;
+    transform: scaleX(0);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .underline-artistic:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Museum card */
+  .museum-card {
+    @apply relative overflow-hidden bg-card border border-border/50;
+    background: linear-gradient(145deg, hsl(var(--charcoal)), hsl(var(--charcoal-deep)));
+    box-shadow: 
+      inset 0 1px 0 hsl(var(--cream) / 0.05),
+      0 10px 40px -10px hsl(0 0% 0% / 0.5);
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay {
+    @apply pointer-events-none fixed inset-0 z-50 opacity-[0.03];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  /* Cursor glow effect */
+  .cursor-glow {
+    @apply pointer-events-none fixed w-80 h-80 rounded-full opacity-20;
+    background: radial-gradient(circle, hsl(var(--bronze) / 0.3), transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+  }
+
+  /* Section divider */
+  .section-divider {
+    @apply w-24 h-px mx-auto;
+    background: linear-gradient(90deg, transparent, hsl(var(--bronze)), transparent);
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    @apply flex flex-col items-center gap-2 text-muted-foreground;
+  }
+
+  .scroll-indicator-line {
+    @apply w-px h-16 overflow-hidden;
+    background: linear-gradient(180deg, hsl(var(--bronze)), transparent);
+  }
+
+  .scroll-indicator-line::after {
+    content: '';
+    @apply block w-full h-4 bg-primary;
+    animation: scroll-down 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-down {
+    0%, 100% { transform: translateY(-100%); }
+    50% { transform: translateY(400%); }
+  }
+
+  /* Gallery hover effect */
+  .gallery-item {
+    @apply relative overflow-hidden;
+    transition: var(--transition-smooth);
+  }
+
+  .gallery-item::before {
+    content: '';
+    @apply absolute inset-0 z-10 opacity-0;
+    background: linear-gradient(180deg, transparent 40%, hsl(var(--charcoal-deep) / 0.9));
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .gallery-item:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Process step */
+  .process-step {
+    @apply relative;
+  }
+
+  .process-step::before {
+    content: '';
+    @apply absolute left-1/2 top-0 w-px h-full -translate-x-1/2;
+    background: linear-gradient(180deg, transparent, hsl(var(--bronze) / 0.3), transparent);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fade-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.6s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Stagger animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-600 { animation-delay: 600ms; }
+  .delay-700 { animation-delay: 700ms; }
+  .delay-800 { animation-delay: 800ms; }
+}
